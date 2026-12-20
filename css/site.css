@@ -36,6 +36,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-block-start: 4.5rem; /* at least the sticky nav's height */
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -110,20 +114,45 @@ li {
   padding-inline: var(--gutter);
 }
 
+/* Sticky, one row, so any section is one click away while scrolling. */
 .site-header {
-  display: flex;
-  justify-content: flex-end;
-  padding-block: 2rem;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  container: site-header / scroll-state;
+  margin-inline: calc(-1 * var(--gutter));
   font-size: 0.9375rem;
+}
+
+.site-header nav {
+  display: flex;
+  padding: 1rem var(--gutter);
+  background: var(--bg);
+  border-block-end: 1px solid transparent;
+  transition: border-color 0.2s ease-out;
+}
+
+/* Hairline only once the bar is stuck (progressive: Chromium today). */
+@container site-header scroll-state(stuck: top) {
+  .site-header nav {
+    border-block-end-color: var(--line);
+  }
 }
 
 .site-header ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
-  margin: 0;
+  gap: 1.75rem;
+  min-inline-size: 0;
+  margin: 0 0 0 auto; /* right-aligned, yet the first link stays reachable when it overflows */
   padding: 0;
   list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+.site-header li {
+  flex: none;
 }
 
 .site-header a {
@@ -145,7 +174,7 @@ li {
 
 @media (min-width: 50em) {
   .intro {
-    padding-block: 5rem 4rem;
+    padding-block: 4rem 4rem;
   }
 }
 
@@ -250,7 +279,6 @@ h1 {
   gap: 1.25rem;
   padding-block: 3rem;
   border-block-start: 1px solid var(--line);
-  scroll-margin-block-start: 1rem;
 }
 
 @media (min-width: 50em) {
@@ -453,6 +481,86 @@ h1 {
   margin-block-start: 0.35rem;
 }
 
+/* Older roles fold to one line; the two Toast roles stay open. */
+
+.earlier {
+  margin-block: 1rem -1.25rem;
+}
+
+.earlier ~ .role {
+  margin-block-start: -1.25rem;
+}
+
+.role summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  padding-block: 0.25rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.role summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron right before the label: points to the side when closed, down when open. */
+.role summary::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  margin-inline-end: -0.1rem;
+  background-color: var(--ink-3);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.role details[open] > summary::before {
+  rotate: 0deg;
+}
+
+.role summary .title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.role summary:hover .title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.role summary .org {
+  margin: 0;
+}
+
+.role details ul {
+  margin-block-start: 0.5rem;
+}
+
+.role details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.role details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .role summary::before {
+    transition: rotate 0.2s ease-out;
+  }
+
+  .role details::details-content {
+    transition: block-size 0.3s ease-out, content-visibility 0.3s allow-discrete;
+  }
+}
+
 /* Skills, education */
 
 .cards {
@@ -532,6 +640,16 @@ h1 {
   .role,
   .project {
     break-inside: avoid;
+  }
+
+  /* Paper can't be clicked: print every folded role open. */
+  .role details::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+
+  .role summary::before {
+    display: none;
   }
 
   .site-footer a:not([href^="mailto:"])::after {
