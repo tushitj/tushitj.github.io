@@ -10,6 +10,15 @@
 :root {
   color-scheme: light dark;
 
+  /* The theme switch pins a scheme through the color-scheme <meta>. */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
   /* Light: soft blue. Contrast on --bg noted per token. */
   --bg: light-dark(#eef2f7, #0f1115);
   --surface: light-dark(#ffffff, #181b21);
@@ -162,6 +171,70 @@ li {
 
 .site-header a:hover {
   color: var(--ink);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin: -0.5rem -0.5rem -0.5rem 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  background: var(--pill);
+  color: var(--ink);
+}
+
+.theme-toggle svg {
+  display: block;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Show the option for the scheme you are not looking at. Works without JS state. */
+.theme-toggle .to-light,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .to-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .to-light {
+  display: contents;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .to-dark {
+    display: none;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .to-light {
+    display: contents;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- Opening ---------- */
@@ -627,7 +700,7 @@ h1 {
 
 @media print {
   :root {
-    color-scheme: light;
+    color-scheme: light !important; /* beats the theme switch's :has() rules: paper is always light */
   }
 
   .site-header,
