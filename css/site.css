@@ -164,6 +164,22 @@ li {
   flex: none;
 }
 
+/* Phones: the links scroll sideways with no scrollbar, so fade the cut edge as the cue.
+   The end padding is as wide as the fade, so the last link clears it once scrolled. */
+@media (max-width: 40em) {
+  .site-header ul {
+    --fade: 2.5rem;
+    padding-inline-end: var(--fade);
+    scroll-padding-inline-end: var(--fade);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(to right, black calc(100% - var(--fade)), transparent);
+  }
+
+  .site-header .theme-toggle {
+    margin-inline-start: 0;
+  }
+}
+
 .site-header a {
   color: var(--ink-3);
   text-decoration: none;
