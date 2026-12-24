@@ -2,8 +2,9 @@
 
 Personal resume site, served by GitHub Pages from `main`. Static HTML/CSS/JS, no build step.
 
-- Content lives in `index.html`; site-specific styles in `css/custom.css` (theme in `css/styles.css`).
-- Icons are an SVG sprite at `assets/img/icons.svg`, referenced with `<use>`.
+- Content lives in `index.html`; styles in `css/site.css` (color tokens on `:root`).
+- The font (Figtree) is self-hosted in `assets/fonts/`; images are in `assets/img/`.
+- Product context is in `PRODUCT.md`.
 
 ## Workflow
 
