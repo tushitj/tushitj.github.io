@@ -1,13 +1,30 @@
-// The team picture (then / now) and the "Try my job" game. The page reads fine without either.
+// The team picture (then / now), the "Try my job" game, and printing. The page reads fine without them.
 {
   const team = document.getElementById("team");
-  const sizes = team.querySelector(".seg");
-  sizes.hidden = false;
-  sizes.addEventListener("click", ({ target }) => {
-    const button = target.closest("button");
-    if (!button) return;
-    team.dataset.size = button.value;
-    for (const b of sizes.children) b.setAttribute("aria-pressed", b === button);
+  const sizes = team?.querySelector(".seg");
+  if (sizes) {
+    const status = team.querySelector("[role=status]");
+    sizes.hidden = false;
+    sizes.addEventListener("click", ({ target }) => {
+      const button = target.closest("button");
+      if (!button || team.dataset.size === button.value) return;
+      team.dataset.size = button.value;
+      for (const b of sizes.children) b.setAttribute("aria-pressed", b === button);
+      if (status) status.textContent = button.value === "2" ? "The picture shows two engineers." : "The picture shows eight engineers.";
+    });
+  }
+}
+
+{
+  // Older browsers can't print a folded role from CSS alone, so open them all, then fold back.
+  let folded = [];
+  addEventListener("beforeprint", () => {
+    folded = folded.concat([...document.querySelectorAll(".jobs details:not([open])")]);
+    for (const role of folded) role.open = true;
+  });
+  addEventListener("afterprint", () => {
+    for (const role of folded) role.open = false;
+    folded = [];
   });
 }
 
@@ -116,5 +133,5 @@
       ask().focus({ preventScroll: true });
     }, "next"));
 
-  ask();
+  if (game) ask();
 }

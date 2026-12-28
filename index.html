@@ -6,7 +6,11 @@
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
   <script>
-    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark"; } catch {}
+    // Only "light" and "dark" count as a stored choice; anything else follows the system.
+    try {
+      const stored = localStorage.getItem("color-scheme");
+      if (stored === "light" || stored === "dark") document.querySelector('meta[name="color-scheme"]').content = stored;
+    } catch {}
   </script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Tushit Jain · Engineering Manager</title>
@@ -84,10 +88,11 @@
               <button type="button" value="2" aria-pressed="false">Then</button>
               <button type="button" value="8" aria-pressed="true">Now</button>
             </div>
+            <p class="visually-hidden" role="status"></p>
           </div>
           <div class="pic">
-            <img class="late" src="assets/img/team-8.webp" width="1400" height="646" alt="" loading="lazy">
-            <img class="early" src="assets/img/team-2.webp" width="1400" height="646" alt="" loading="lazy" fetchpriority="low">
+            <img class="late" src="assets/img/team-8.webp" width="1400" height="646" alt="Eight figures, one for each engineer now" loading="lazy">
+            <img class="early" src="assets/img/team-2.webp" width="1400" height="646" alt="Two figures, one for each engineer at the start" loading="lazy" fetchpriority="low">
           </div>
         </div>
         <ul class="jobs">
@@ -283,7 +288,8 @@
       meta.content = target === system ? "light dark" : target;
     });
     addEventListener("storage", (event) => {
-      if (event.key === "color-scheme") meta.content = event.newValue ?? "light dark";
+      if (event.key !== null && event.key !== "color-scheme") return; // null: storage was cleared
+      meta.content = event.newValue === "light" || event.newValue === "dark" ? event.newValue : "light dark";
     });
   </script>
   <script src="js/home.js" defer></script>

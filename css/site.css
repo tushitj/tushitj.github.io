@@ -467,6 +467,7 @@ h1 {
 .team[data-size="8"] .early,
 .team[data-size="2"] .late {
   opacity: 0;
+  visibility: hidden; /* screen readers get only the picture that is showing */
 }
 
 .seg {
@@ -605,7 +606,7 @@ h1 {
 
 @media (prefers-reduced-motion: no-preference) {
   .pic img {
-    transition: opacity 0.5s;
+    transition: opacity 0.5s, visibility 0.5s;
   }
 
   .jobs summary::before {
@@ -861,14 +862,21 @@ h1 {
     display: none;
   }
 
-  /* Paper can't be clicked: print every folded role open. */
-  .jobs details::details-content {
-    content-visibility: visible;
-    block-size: auto;
+  /* Paper can't be clicked: print every folded role open. js/home.js opens them for
+     browsers without ::details-content; there a role that stays folded keeps its summary. */
+  .jobs details[open] > summary {
+    display: none;
   }
 
-  .jobs summary {
-    display: none;
+  @supports selector(::details-content) {
+    .jobs details::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+
+    .jobs summary {
+      display: none;
+    }
   }
 
   .site-footer a:not([href^="mailto:"])::after {
