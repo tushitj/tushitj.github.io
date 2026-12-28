@@ -30,6 +30,7 @@
   --on-primary: light-dark(#ffffff, #0f1115); /* 6.6:1 · 17.0:1 */
   --pill: light-dark(#ffffff, #252a32);
   --pill-hover: light-dark(#e2e9f4, #31373f);
+  --tint: light-dark(#dfe8f6, #20252e);
 
   --frame: 72rem;
   --label: 11rem;
@@ -365,6 +366,7 @@ h1 {
 
 .section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long code lines scroll in place, not the page */
   gap: 1.25rem;
   padding-block: 3rem;
   border-block-start: 1px solid var(--line);
@@ -392,306 +394,430 @@ h1 {
   color: var(--ink-2);
 }
 
-/* Projects */
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.project {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.5rem;
-  border-radius: 0.75rem;
-  background: var(--surface);
-}
-
-.project header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-}
-
-.project h3 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.status {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink-3);
-}
-
-.project .pitch {
-  margin: 0;
-  font-size: 1.0625rem;
-  color: var(--ink);
-}
-
-.project ul {
-  margin: 0;
-  padding-inline-start: 1.1rem;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-}
-
-.project li + li {
-  margin-block-start: 0.3rem;
-}
-
-.project .stack {
-  margin: auto 0 0;
-  padding-block-start: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--ink-3);
-}
-
-/* Home lab */
-
-.host {
-  margin: 0 0 1.25rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.host span {
-  font-weight: 400;
-  color: var(--ink-3);
-}
-
-.rack {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.card {
   border-radius: 0.75rem;
   background: var(--surface);
   overflow: hidden;
 }
 
-.rack li {
+.status {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* How I work */
+
+.ways {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  gap: 0.25rem 1rem;
-  padding: 1rem 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.75rem 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (min-width: 40em) {
-  .rack li {
-    grid-template-columns: 3.5rem 11rem minmax(0, 1fr);
-    align-items: baseline;
-  }
+.ways h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
-.rack li + li {
+.ways p {
+  margin: 0;
+}
+
+/* Career: a picture of the team, then the jobs */
+
+.team {
+  display: grid;
+  align-items: center;
+  margin-block-end: 2.5rem;
+}
+
+.team .txt {
+  padding: 1.75rem 1.5rem 0.25rem;
+}
+
+.team h3,
+.lead h3 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.team p {
+  margin: 0 0 1.25rem;
+}
+
+.pic {
+  display: grid;
+}
+
+.pic img {
+  grid-area: 1 / 1;
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.team[data-size="8"] .early,
+.team[data-size="2"] .late {
+  opacity: 0;
+}
+
+.seg {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--tint);
+}
+
+.seg[hidden] {
+  display: none;
+}
+
+.seg button {
+  min-block-size: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg [aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.jobs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobs > li {
+  display: grid;
+  gap: 0.1rem 2rem;
+  padding-block: 1.1rem;
   border-block-start: 1px solid var(--line);
 }
 
-.rack .kind {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink-3);
+.jobs > li:first-child {
+  border: 0;
+  padding-block-start: 0;
 }
 
-.rack b {
-  font-weight: 600;
-}
-
-.rack span:last-child {
-  grid-column: 2 / -1;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-}
-
-@media (min-width: 40em) {
-  .rack span:last-child {
-    grid-column: auto;
-  }
-}
-
-/* Experience */
-
-.roles {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-}
-
-.role {
-  display: grid;
-  gap: 0.25rem;
-}
-
-@media (min-width: 62em) {
-  .role {
-    grid-template-columns: 9.5rem minmax(0, 1fr);
-    column-gap: 2rem;
-  }
-}
-
-.when {
-  margin: 0;
-  padding-block-start: 0.15rem;
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-3);
-}
-
-.role h3 {
+.jobs h3 {
   margin: 0;
   font-size: 1.1875rem;
   font-weight: 600;
   line-height: 1.3;
 }
 
-.org {
-  margin: 0 0 0.5rem;
+.jobs p {
+  margin: 0;
+}
+
+.jobs .org + h3 {
+  margin-block-start: 0.75rem;
+}
+
+.when {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-body :is(.when, .org, .status) {
   color: var(--ink-3);
 }
 
-.role ul {
-  max-inline-size: 42em;
-  margin: 0;
-  padding-inline-start: 1.1rem;
+.jobs summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.25rem;
   color: var(--ink-2);
-}
-
-.role li + li {
-  margin-block-start: 0.35rem;
-}
-
-/* Older roles fold to one line; the two Toast roles stay open. */
-
-.earlier {
-  margin-block: 1rem -1.25rem;
-}
-
-.earlier ~ .role {
-  margin-block-start: -1.25rem;
-}
-
-.role summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 0.6rem;
-  padding-block: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
   list-style: none;
   cursor: pointer;
 }
 
-.role summary::-webkit-details-marker {
+.jobs summary::-webkit-details-marker {
   display: none;
 }
 
-/* Chevron right before the label: points to the side when closed, down when open. */
-.role summary::before {
+.jobs summary:hover {
+  color: var(--ink);
+}
+
+/* Chevron: points to the side when closed, down when open. */
+.jobs summary::before {
   content: "";
   flex: none;
-  align-self: center;
   inline-size: 0.875rem;
   block-size: 0.875rem;
-  margin-inline-end: -0.1rem;
-  background-color: var(--ink-3);
+  background-color: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
   rotate: -90deg;
 }
 
-.role details[open] > summary::before {
+.jobs details[open] > summary::before {
   rotate: 0deg;
 }
 
-.role summary .title {
-  font-size: 1.0625rem;
-  font-weight: 600;
+.jobs details ul {
+  max-inline-size: 42em;
+  margin: 0.25rem 0 0.5rem;
+  padding-inline-start: 1.1rem;
+  color: var(--ink-2);
 }
 
-.role summary:hover .title {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+.jobs details li + li {
+  margin-block-start: 0.35rem;
 }
 
-.role summary .org {
-  margin: 0;
-}
+@media (min-width: 62em) {
+  .team {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
 
-.role details ul {
-  margin-block-start: 0.5rem;
-}
+  .team .txt {
+    padding: 2rem 0 2rem 2rem;
+  }
 
-.role details::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  contain: layout;
-}
+  .jobs > li {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
 
-.role details:not([open])::details-content {
-  block-size: 0;
+  .when {
+    padding-block-start: 0.15rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .role summary::before {
+  .pic img {
+    transition: opacity 0.5s;
+  }
+
+  .jobs summary::before {
     transition: rotate 0.2s ease-out;
   }
-
-  .role details::details-content {
-    transition: block-size 0.3s ease-out, content-visibility 0.3s allow-discrete;
-  }
 }
 
-/* Skills, education */
+/* Apps */
 
-.cards {
+.apps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.cards h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
+.apps img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
 }
 
-.cards p {
+.apps .shot {
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: top;
+}
+
+.apps .txt {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.apps h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.apps p {
   margin: 0;
 }
 
-.tags {
+.apps .status {
+  margin-block-start: 0.6rem;
+}
+
+.apps .lead {
+  grid-column: 1 / -1;
+}
+
+.apps .lead h3 {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem);
+  letter-spacing: -0.025em;
+}
+
+.lead .stage {
+  padding: 1.25rem 4% 0;
+  background: linear-gradient(var(--tint), var(--surface));
+}
+
+.lead .stage img {
+  max-inline-size: 44rem;
+  margin-inline: auto;
+}
+
+.lead .txt {
+  padding-block-start: 0.5rem;
+}
+
+/* A message in place of a screen */
+.apps .text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-block-size: 11rem;
+  aspect-ratio: 5 / 4;
+  padding: 1.25rem;
+  background: var(--tint);
+}
+
+.apps .text p {
+  padding: 0.9rem 1.1rem;
+  border-radius: 1.25rem 1.25rem 1.25rem 0.3rem;
+  background: light-dark(#1e4fd8, #2f5fe6);
+  color: #ffffff; /* 6.6:1 · 5.4:1 */
+  line-height: 1.4;
+}
+
+/* Try my job */
+
+.section-body .big {
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.game {
+  max-inline-size: 46rem;
+  padding: 1.5rem;
+}
+
+.game p {
+  margin: 0;
+}
+
+.section-body .game .step {
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+
+.section-body .game .say {
+  margin: 0.3rem 0 1rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+/* Takes focus when the question changes, so screen readers hear it. */
+.game .say:focus {
+  outline: none;
+}
+
+.code {
+  margin: 0 -1.5rem 1.25rem;
+  padding: 0.85rem 0;
+  overflow-x: auto;
+  background: light-dark(#f5f8fc, #12151a);
+  font: 0.875rem / 1.75 ui-monospace, Menlo, Consolas, monospace;
+  list-style: none;
+}
+
+.code li {
+  inline-size: max-content;
+  min-inline-size: 100%;
+  padding: 0.05rem 1.5rem;
+  white-space: pre;
+}
+
+.code .removed {
+  background: light-dark(#fbe0dd, #43221f);
+}
+
+.code .added {
+  background: light-dark(#d6f0dd, #1a3a26);
+}
+
+.answer {
+  min-block-size: 9.5rem;
+}
+
+.section-body .game .verdict {
+  margin-block-end: 0.3rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.choices {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
+  gap: 0.75rem;
 }
 
-.tags li {
-  padding: 0.3rem 0.75rem;
+.game button {
+  min-block-size: 2.9rem;
+  padding: 0.6rem 1.4rem;
+  border: 0;
   border-radius: 999px;
-  background: var(--pill);
-  font-size: 0.9375rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.sub {
-  margin: 0 0 0.75rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--ink-3);
+.game .quiet {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.game .next {
+  margin-block-start: 1.1rem;
+}
+
+@media (max-width: 40em) {
+  .site-header ul {
+    gap: 1.25rem;
+  }
+
+  .intro {
+    padding-block: 1.25rem 2.5rem;
+  }
+
+  .highlights {
+    margin-block-start: 3rem;
+  }
+
+  .actions {
+    gap: 0.5rem;
+  }
+
+  .button {
+    padding-inline: 1.15rem;
+  }
 }
 
 .site-footer {
@@ -725,19 +851,23 @@ h1 {
     display: none;
   }
 
-  .section,
-  .role,
-  .project {
+  .jobs li,
+  .apps > li {
     break-inside: avoid;
   }
 
+  #try,
+  .seg {
+    display: none;
+  }
+
   /* Paper can't be clicked: print every folded role open. */
-  .role details::details-content {
+  .jobs details::details-content {
     content-visibility: visible;
     block-size: auto;
   }
 
-  .role summary::before {
+  .jobs summary {
     display: none;
   }
 
@@ -748,9 +878,16 @@ h1 {
 
 @media (forced-colors: active) {
   .button,
-  .tags li,
-  .project,
-  .rack {
+  .card,
+  .seg,
+  .seg button,
+  .game button {
     border: 1px solid CanvasText;
+  }
+
+  .seg [aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
   }
 }

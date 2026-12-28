@@ -22,7 +22,7 @@ tushitj.github.io is Tushit Jain's personal site and public record: who Tushit i
 
 ## Positioning
 
-A manager who still builds. Team leadership results (team grown from 2 to 8, signage re-architected after an acquisition) sit next to hands-on technical work: platforms at work, a home lab and local voice AI at home, and side projects like OpenBite and Recipe Box.
+A manager who still builds. Team leadership results (team grown from 2 to 8, signage re-architected after an acquisition) sit next to hands-on technical work: platforms at work, and apps made with AI for home, like CarPort and OpenBite.
 
 ## Operating Context
 
@@ -31,9 +31,9 @@ A manager who still builds. Team leadership results (team grown from 2 to 8, sig
 
 ## Capabilities and Constraints
 
-- Sections: Projects, Experience, Home lab, Skills, Education, Life.
-- Projects is meant to grow: OpenBite and Recipe Box now, more later. Each is a card; to add a project, copy one. Their repos are private, so cards don't link to code.
-- Home lab shows the Proxmox setup at a high level only: no hostnames, IPs, or anything from the private `home-server` repo beyond service names and hardware.
+- Sections: How I work, Career, Apps, Try my job (a three-question code review game in `js/home.js`), Life. The page is about the person first; apps come after.
+- Apps shows four at most. Each is a card without a link, because the repos and demos are private; to add one, copy a card. A card's picture comes from the app itself with made-up data (5:4 WebP in `assets/img/apps/`), and a card without one goes last.
+- The home server gets one line in Life: no hostnames, IPs, or anything from the private `home-server` repo.
 - Undecided: whether to add a downloadable resume PDF, and whether projects get their own pages or demos.
 
 ## Brand Commitments
@@ -43,8 +43,8 @@ A manager who still builds. Team leadership results (team grown from 2 to 8, sig
 
 ## Evidence on Hand
 
-- The Experience section in `index.html` (roles from 2015 to today, metrics, education) is the source of truth for numbers.
-- Project descriptions come from the OpenBite, Recipe Box, and home-server READMEs.
+- The Career section in `index.html` (roles from 2015 to today, metrics, education) is the source of truth for numbers.
+- App descriptions come from the OpenBite README and, for CarPort, House Detective and Family Closet, from the apps themselves. The "How I work" lines were confirmed by Tushit on Dec 27, 2026.
 - There are no case studies, testimonials, or press. Don't invent any.
 
 ## Product Principles
