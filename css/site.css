@@ -169,7 +169,7 @@ li {
    The end padding is as wide as the fade, so the last link clears it once scrolled. */
 @media (max-width: 40em) {
   .site-header ul {
-    --fade: 2.5rem;
+    --fade: 1.5rem;
     padding-inline-end: var(--fade);
     scroll-padding-inline-end: var(--fade);
     -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--fade)), transparent);
@@ -753,6 +753,13 @@ h1 {
   white-space: pre;
 }
 
+/* A column for the minus and plus, so the code itself stays lined up. */
+.code .sign {
+  display: inline-block;
+  inline-size: 2ch;
+  user-select: none;
+}
+
 .code .removed {
   background: light-dark(#fbe0dd, #43221f);
 }
@@ -800,8 +807,10 @@ h1 {
 }
 
 @media (max-width: 40em) {
+  /* All five links fit beside the theme switch from 390px; narrower screens scroll. */
   .site-header ul {
-    gap: 1.25rem;
+    gap: 1rem;
+    font-size: 0.875rem;
   }
 
   .intro {
