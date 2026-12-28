@@ -3,4 +3,5 @@
 # repo-only files so they aren't served on the live site.
 exclude:
   - CLAUDE.md
+  - PRODUCT.md
   - skills-lock.json

@@ -1,327 +1,297 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="referrer" content="strict-origin-when-cross-origin"/>
-    <meta name="description"
-          content="Engineering Manager at Toast. Building scalable systems, leading teams, and exploring AI applications."/>
-    <meta name="author" content="Tushit Jain"/>
-    <title>Tushit Jain | Engineering Manager & AI Enthusiast</title>
-    <link rel="canonical" href="https://tushitj.github.io/"/>
-    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico"/>
-    <meta property="og:type" content="profile"/>
-    <meta property="og:url" content="https://tushitj.github.io/"/>
-    <meta property="og:title" content="Tushit Jain | Engineering Manager & AI Enthusiast"/>
-    <meta property="og:description"
-          content="Engineering Manager at Toast. Building scalable systems, leading teams, and exploring AI applications."/>
-    <meta property="og:image" content="https://tushitj.github.io/assets/img/og-profile.jpg"/>
-    <meta property="og:image:width" content="600"/>
-    <meta property="og:image:height" content="600"/>
-    <meta property="og:image:alt" content="Tushit Jain"/>
-    <meta name="twitter:card" content="summary"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="css/fontsCss.css" rel="stylesheet" type="text/css"/>
-    <link href="css/fontCss.css" rel="stylesheet" type="text/css"/>
-    <link href="css/styles.css" rel="stylesheet"/>
-    <link href="css/custom.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css"
-          integrity="sha384-mTX5j/NIzlehkuOql3BYfNpkDrnvRHS5S7V3ctncUhJjtlL1+85q8lCKi8A5sUb+"
-          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Only "light" and "dark" count as a stored choice; anything else follows the system.
+    try {
+      const stored = localStorage.getItem("color-scheme");
+      if (stored === "light" || stored === "dark") document.querySelector('meta[name="color-scheme"]').content = stored;
+    } catch {}
+  </script>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Tushit Jain · Engineering Manager</title>
+  <meta name="description" content="Engineering manager at Toast in Los Angeles. I lead the signage and drive-thru team, and I still build.">
+  <meta name="author" content="Tushit Jain">
+  <link rel="canonical" href="https://tushitj.github.io/">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://tushitj.github.io/">
+  <meta property="og:title" content="Tushit Jain · Engineering Manager">
+  <meta property="og:description" content="Engineering manager at Toast in Los Angeles. I lead the signage and drive-thru team, and I still build.">
+  <meta property="og:image" content="https://tushitj.github.io/assets/img/og-profile.jpg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Tushit Jain">
+  <meta name="twitter:card" content="summary">
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
 </head>
-
-<body id="page-top">
-<a class="skip-link visually-hidden" href="#about">Skip to main content</a>
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-    <a class="navbar-brand js-scroll-trigger" href="#page-top"
-    ><span class="d-block d-lg-none">Tushit Jain</span><span class="d-none d-lg-block"><img
-            class="img-fluid img-profile rounded-circle mx-auto mb-2" src="assets/img/profile.jpg" width="320" height="320" alt="Tushit Jain"/></span></a
-    >
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span
-            class="navbar-toggler-icon"></span></button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
-            <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#experience">Experience</a></li>
-            <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#education">Education</a></li>
-            <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#skills">Skills</a></li>
-            <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#interests">Interests</a></li>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="page">
+    <header class="site-header">
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#work">How I work</a></li>
+          <li><a href="#career">Career</a></li>
+          <li><a href="#apps">Apps</a></li>
+          <li><a href="#life">Life</a></li>
         </ul>
-    </div>
-</nav>
-<main class="container-fluid p-0">
-    <section class="resume-section" id="about" tabindex="-1">
-        <div class="resume-section-content">
-            <h1 class="mb-0">Tushit <span class="text-primary">Jain</span></h1>
-            <div class="subheading mb-5">Los Angeles, California · <a
-                    href="mailto:tushitjain@gmail.com">tushitjain@gmail.com</a>
-            </div>
-            <div class="subheading mb-3">Engineering Manager &nbsp;•&nbsp; Researcher &nbsp;</div>
-            <p class="lead mb-5">Familiar with various programming languages and always adding new skills to my
-                repertoire.<br/>
-                I am also a Java and SpringBoot champ and have been working on migrating services
-                and upgrading versions since the beginning of my career.
-                I’m also eager to meet other software engineers in the area, so feel free to connect!</p>
-            <div class="social-icons">
-                <a class="social-icon" href="https://www.linkedin.com/in/jaintushit/" target="_blank" rel="noopener"
-                   aria-label="LinkedIn">
-                    <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#linkedin"/></svg>
-                </a>
-                <a class="social-icon" href="https://github.com/tushitj" target="_blank" rel="noopener"
-                   aria-label="GitHub">
-                    <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#github"/></svg>
-                </a>
-            </div>
+        <button class="theme-toggle" type="button" hidden>
+          <span class="to-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="visually-hidden">Switch to dark theme</span></span>
+          <span class="to-light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="visually-hidden">Switch to light theme</span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="name">
+        <div class="name">
+          <img src="assets/img/profile.jpg" width="320" height="320" alt="" fetchpriority="high">
+          <h1 id="name">Tushit Jain</h1>
         </div>
-    </section>
-    <hr class="m-0"/>
-    <section class="resume-section" id="experience" tabindex="-1">
-        <div class="resume-section-content">
-            <h2 class="mb-5">Experience</h2>
+        <p class="role-line">I lead engineering teams, and I still build.</p>
+        <p class="lede">Engineering manager at Toast, in Los Angeles. After hours I make apps with AI for our own home. New dad, beach regular, always looking for the next good coffee.</p>
+        <ul class="actions">
+          <li><a class="button primary" href="mailto:tushitjain@gmail.com">Email</a></li>
+          <li><a class="button" href="https://www.linkedin.com/in/jaintushit/" rel="me">LinkedIn</a></li>
+          <li><a class="button" href="https://github.com/tushitj" rel="me">GitHub</a></li>
+        </ul>
+        <ul class="highlights">
+          <li><strong>Team 2 &rarr; 8</strong><span>The engineers I lead at Toast</span></li>
+          <li><strong>CarPort</strong><span>Unlocks my real car from my phone</span></li>
+          <li><strong>House Detective</strong><span>Says why something at home stopped working</span></li>
+        </ul>
+      </section>
 
-            <!--                    Toast -->
-            <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                <div class="flex-grow-1">
-                    <h3 class="mb-0">Engineering Manager</h3>
-                    <div class="subheading mb-3">Toast, Inc.</div>
-                    <ul>
-                        <li>Scaled the team from 2 to 8 engineers, mentored and promoted talent, and nurtured a culture of
-                            innovation and excellence.</li>
-                        <li>Architected & led the migration of legacy systems while driving the development of new products
-                            and services.</li>
-                        <li>Led cross-functional collaboration with UX, security, and infra teams, improving cross-team
-                            synergy and enhancing product quality.</li>
-                        <li>Enhanced customer satisfaction by 45%, focusing on uptime, stability, and system performance
-                            improvements.</li>
-                        <li>Partnered with product managers and stakeholders to align technical efforts with business goals,
-                            resulting in the successful kick-off of an Android-based media player for digital signage.</li>
-                        <li>Directed technical strategy for critical projects such as Order Confirmation Screen, Digital
-                            Signage Boards, Inventory, and Pricing integration for menu and drive-thru timer system,
-                            successfully scaling operations and increasing adoption by 60%.</li>
-                    </ul>
-                </div>
-                <div class="flex-shrink-0"><span class="text-primary">January 2024 - Present</span></div>
-            </div>
-            <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                <div class="flex-grow-1">
-                    <h3 class="mb-0">Staff Software Engineer, Tech Lead Manager</h3>
-                    <div class="subheading mb-3">Toast, Inc.</div>
-                    <ul>
-                        <li>Led Toast’s Digital Signage team post-acquisition, overseeing the migration, development, and
-                            launch of key initiatives.</li>
-                        <li>Spearheaded development and deployment of scalable, low-latency microservices, reducing latency
-                            by 50% and rearchitecting critical services, resulting in an 80% improvement in system performance and customer retention.</li>
-                        <li>Directed the migration to modern engineering tools, enhancing code quality and reducing
-                            deployment time by 70%.</li>
-                        <li>Mentored engineers, implementing best practices in testing, code reviews, and CI, improving team
-                            performance and product quality.</li>
-                        <li>Drove adoption of agile methodologies, optimizing sprint cycles, resource allocation, and
-                            boosting roadmap completion on time.</li>
-                    </ul>
-                </div>
-                <div class="flex-shrink-0"><span class="text-primary">April 2023 - December 2023</span></div>
-            </div>
+      <section class="section" id="work" aria-labelledby="work-h">
+        <h2 id="work-h">How I work</h2>
+        <ul class="section-body ways">
+          <li><h3>Hand over the whole problem</h3><p>One of my engineers grew into a tech lead. I gave them the whole problem instead of a list of tasks, then stopped answering questions they could answer themselves.</p></li>
+          <li><h3>Count how much a failure hurts</h3><p>An AI system passed almost every test, and I still held it back. The few failures were the ones customers would notice.</p></li>
+          <li><h3>Try it at home first</h3><p>I built CarPort, a remote for my own electric car, with AI. It shows me where AI goes wrong before I ask a team to rely on it.</p></li>
+        </ul>
+      </section>
 
-            <!--                    ProviderTrust-->
-            <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                <div class="flex-grow-1">
-                    <h3 class="mb-0">Software Developer</h3>
-                    <div class="subheading mb-3">ProviderTrust, Inc.</div>
-                    <ul>
-                        <li>Designed and developed a population API that creates organizational tree structures
-                            and manage healthcare subjects and
-                            entities used across all ProviderTrust products.
-                        </li>
-                        <li>Helped make applications SOC and HITRUST compliant by creating audit logging
-                            service and audit logging all events.
-                        </li>
-                        <li>Worked on a multi-microservice monitoring dashboard that collects internal/external data and
-                            alerts on discrepancies.
-                        </li>
-                        <li>Developed microservice-based applications with Spring Boot and Spring Cloud on AWS.
-                        </li>
-                        <li>Worked with DBA to identify areas of improvements in existing queries and optimized the
-                            runtime of various services.
-                        </li>
-                        <li>Joined the SSO team to enhance programmatic Auth0 configuration for onboarding clients on various
-                            environments.
-                        </li>
-                        <li>Integrated with monitoring team to enhance product to monitor custom lists and not just
-                            predefined list.
-                        </li>
-                    </ul>
-                </div>
-                <div class="flex-shrink-0"><span class="text-primary">October 2021 - April 2023</span></div>
+      <section class="section" id="career" aria-labelledby="career-h">
+        <h2 id="career-h">Career</h2>
+        <div class="section-body">
+        <div class="card team" id="team" data-size="8">
+          <div class="txt">
+            <h3>From two engineers to eight</h3>
+            <p>The team I lead at Toast.</p>
+            <div class="seg" role="group" aria-label="Team size" hidden>
+              <button type="button" value="2" aria-pressed="false">Then</button>
+              <button type="button" value="8" aria-pressed="true">Now</button>
             </div>
-
-            <!--                    Sony-->
-            <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                <div class="flex-grow-1">
-                    <h3 class="mb-0">Software Developer</h3>
-                    <div class="subheading mb-3">Sony Pictures Entertainment</div>
-                    <ul>
-                        <li>Member of the Global Distribution Service team, maintaining a movie license
-                            management system.
-                        </li>
-                        <li>Developed microservice-based applications with Spring Boot and Spring Cloud, with an Angular 6
-                            UI.
-                        </li>
-                        <li>First line of defense for production bugs, support environment and deployment related tasks,
-                            on a biweekly basis.
-                        </li>
-                        <li>Worked across a multi-microservice architecture supporting a sales-to-finance application.</li>
-                        <li>Built test suite for unit and integration testing of services and controller, including
-                            RESTful contract testing.
-                        </li>
-                        <li>POC to migrate existing services from Java 8 to Java 11.</li>
-                    </ul>
-                </div>
-                <div class="flex-shrink-0"><span class="text-primary">January 2021 - October 2021</span></div>
-            </div>
-            <!--                    Sony End -->
-
-            <!--                    Dynamic Healthcare Systems-->
-            <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                <div class="flex-grow-1">
-                    <h3 class="mb-0">Java Developer</h3>
-                    <div class="subheading mb-3">Dynamic Healthcare Systems</div>
-                    <ul>
-                        <li>Led the design and development of microservice to calculate and reconcile internal &
-                            external amounts.
-                        </li>
-                        <li>Maintained a legacy codebase using JSP, SpringMVC, and Spring Data while refactoring
-                            and enhancing existing architecture.
-                        </li>
-                        <li>Migrated existing JSP frontend to Angular ensuring the backend compatibility with
-                            existing business models.
-                        </li>
-                        <li>Successfully implemented remote debugging.</li>
-                        <li>Built a Micronaut POC for faster runtime and support for reactive programming</li>
-                        <li>Identified major exceptions in log files and handled them gracefully, improving logging efficiency
-                            and system performance; optimized queries using Activity Monitor in SQL Server Management Studio.
-                        </li>
-                        <li>Used RabbitMQ for load distribution and message transfers between the monolith and
-                            the microservice.
-                        </li>
-                        <li>Extended Jenkins pipeline to meet the business and team’s CI/CD requirements.</li>
-                        <li>Migrated services from Java 8 to Java 9 and Java 11.</li>
-                    </ul>
-                </div>
-                <div class="flex-shrink-0"><span class="text-primary">June 2018 - December 2020</span></div>
-            </div>
-
-            <!--                    Brain Mentors Pvt Ltd.-->
-            <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                <div class="flex-grow-1">
-                    <h3 class="mb-0">Intern | Software Developer</h3>
-                    <div class="subheading mb-3">Brain Mentors Pvt. Ltd.</div>
-                    <ul>
-                        <li>Designed and developed a Learning Management Web application for an academic institute.</li>
-                        <li>Migrated the legacy system from paper exams to online exams, thus enhancing the productivity
-                            of the organization by 40%.
-                        </li>
-                        <li>Worked in a team of 15 employees following Agile scrum methodology, to serve more than 10,000 users concurrently.
-                        </li>
-                        <li>Reduced the server load by 90% by utilizing HTML5 local storage and browser
-                            capabilities.
-                        </li>
-                        <li>Built on MVC architecture and features like user authentication using OAuth2.0, web-services
-                            in REST, and NPM tools to make code highly efficient and perform testing.
-                        </li>
-                        <li>Ensured cross-browser compatibility using Bootstrap.</li>
-                    </ul>
-
-                </div>
-                <div class="flex-shrink-0"><span class="text-primary">August 2015 - July 2016</span></div>
-            </div>
+            <p class="visually-hidden" role="status"></p>
+          </div>
+          <div class="pic">
+            <img class="late" src="assets/img/team-8.webp" width="1400" height="646" alt="Eight figures, one for each engineer now" loading="lazy">
+            <img class="early" src="assets/img/team-2.webp" width="1400" height="646" alt="Two figures, one for each engineer at the start" loading="lazy" fetchpriority="low">
+          </div>
         </div>
-    </section>
-    <hr class="m-0"/>
-    <section class="resume-section" id="education" tabindex="-1">
-        <div class="resume-section-content">
-            <h2 class="mb-5">Education</h2>
-            <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                <div class="flex-grow-1">
-                    <h3 class="mb-0">Ottawa University Surprise</h3>
-                    <div class="subheading mb-3">Master of Business Administration</div>
-                    <div>Information Technology</div>
-                </div>
-                <!-- <div class="flex-shrink-0"><span class="text-primary">June 2021 - May 2023</span></div> -->
+        <ul class="jobs">
+          <li>
+            <p class="when">Jan 2024 – now</p>
+            <div>
+              <h3>Engineering Manager</h3>
+              <p class="org">Toast</p>
+              <details>
+                <summary>What I did<span class="visually-hidden"> at Toast, Jan 2024 – now</span></summary>
+                <ul>
+                  <li>Scaled the team from 2 to 8 engineers, mentored and promoted talent, and nurtured a culture of innovation and excellence.</li>
+                  <li>Architected &amp; led the migration of legacy systems while driving the development of new products and services.</li>
+                  <li>Led cross-functional collaboration with UX, security, and infra teams, improving cross-team synergy and enhancing product quality.</li>
+                  <li>Improved uptime, stability, and system performance for customers.</li>
+                  <li>Partnered with product managers and stakeholders to align technical efforts with business goals, resulting in the successful kick-off of an Android-based media player for digital signage.</li>
+                  <li>Directed technical strategy for critical projects such as Order Confirmation Screen, Digital Signage Boards, Inventory, and Pricing integration for menu and drive-thru timer system, successfully scaling operations and increasing adoption by 60%.</li>
+                </ul>
+              </details>
             </div>
-            <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                <div class="flex-grow-1">
-                    <h3 class="mb-0">State University of New York</h3>
-                    <div class="subheading mb-3">Master of Science</div>
-                    <div>Computer Science</div>
-                </div>
-                <!--                        <div class="flex-shrink-0"><span class="text-primary">August 2016 - May 2018</span></div>-->
+          </li>
+          <li>
+            <p class="when">Apr 2023 – Dec 2023</p>
+            <div>
+              <h3>Staff Software Engineer, Tech Lead Manager</h3>
+              <p class="org">Toast</p>
+              <details>
+                <summary>What I did<span class="visually-hidden"> at Toast, Apr 2023 – Dec 2023</span></summary>
+                <ul>
+                  <li>Led Toast’s Digital Signage team post-acquisition, overseeing the migration, development, and launch of key initiatives.</li>
+                  <li>Spearheaded development and deployment of scalable, low-latency microservices and rearchitected critical services.</li>
+                  <li>Directed the migration to modern engineering tools, enhancing code quality and reducing deployment time by 70%.</li>
+                  <li>Mentored engineers, implementing best practices in testing, code reviews, and CI, improving team performance and product quality.</li>
+                  <li>Drove adoption of agile methodologies, optimizing sprint cycles, resource allocation, and boosting roadmap completion on time.</li>
+                </ul>
+              </details>
             </div>
-            <div class="d-flex flex-column flex-md-row justify-content-between">
-                <div class="flex-grow-1">
-                    <h3 class="mb-0">Indraprastha University</h3>
-                    <div class="subheading mb-3">Bachelor of Technology</div>
-                    <div>Computer Science</div>
-                </div>
-                <!--                        <div class="flex-shrink-0"><span class="text-primary">August 2012 - May 2016</span></div>-->
+          </li>
+          <li>
+            <p class="when">Oct 2021 – Apr 2023</p>
+            <div>
+              <h3>Software Developer</h3>
+              <p class="org">ProviderTrust</p>
+              <details>
+                <summary>What I did<span class="visually-hidden"> at ProviderTrust, Oct 2021 – Apr 2023</span></summary>
+                <ul>
+                  <li>Designed and developed a population API that creates organizational tree structures and manage healthcare subjects and entities used across all ProviderTrust products.</li>
+                  <li>Helped make applications SOC and HITRUST compliant by creating audit logging service and audit logging all events.</li>
+                  <li>Worked on a multi-microservice monitoring dashboard that collects internal/external data and alerts on discrepancies.</li>
+                  <li>Developed microservice-based applications with Spring Boot and Spring Cloud on AWS.</li>
+                  <li>Worked with DBA to identify areas of improvements in existing queries and optimized the runtime of various services.</li>
+                  <li>Joined the SSO team to enhance programmatic Auth0 configuration for onboarding clients on various environments.</li>
+                  <li>Integrated with monitoring team to enhance product to monitor custom lists and not just predefined list.</li>
+                </ul>
+              </details>
             </div>
+          </li>
+          <li>
+            <p class="when">Jan 2021 – Oct 2021</p>
+            <div>
+              <h3>Software Developer</h3>
+              <p class="org">Sony Pictures Entertainment</p>
+              <details>
+                <summary>What I did<span class="visually-hidden"> at Sony Pictures Entertainment, Jan 2021 – Oct 2021</span></summary>
+                <ul>
+                  <li>Member of the Global Distribution Service team, maintaining a movie license management system.</li>
+                  <li>Developed microservice-based applications with Spring Boot and Spring Cloud, with an Angular 6 UI.</li>
+                  <li>First line of defense for production bugs, support environment and deployment related tasks, on a biweekly basis.</li>
+                  <li>Worked across a multi-microservice architecture supporting a sales-to-finance application.</li>
+                  <li>Built test suite for unit and integration testing of services and controller, including RESTful contract testing.</li>
+                  <li>POC to migrate existing services from Java 8 to Java 11.</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li>
+            <p class="when">Jun 2018 – Dec 2020</p>
+            <div>
+              <h3>Java Developer</h3>
+              <p class="org">Dynamic Healthcare Systems</p>
+              <details>
+                <summary>What I did<span class="visually-hidden"> at Dynamic Healthcare Systems, Jun 2018 – Dec 2020</span></summary>
+                <ul>
+                  <li>Led the design and development of microservice to calculate and reconcile internal &amp; external amounts.</li>
+                  <li>Maintained a legacy codebase using JSP, SpringMVC, and Spring Data while refactoring and enhancing existing architecture.</li>
+                  <li>Migrated existing JSP frontend to Angular ensuring the backend compatibility with existing business models.</li>
+                  <li>Successfully implemented remote debugging.</li>
+                  <li>Built a Micronaut POC for faster runtime and support for reactive programming</li>
+                  <li>Identified major exceptions in log files and handled them gracefully, improving logging efficiency and system performance; optimized queries using Activity Monitor in SQL Server Management Studio.</li>
+                  <li>Used RabbitMQ for load distribution and message transfers between the monolith and the microservice.</li>
+                  <li>Extended Jenkins pipeline to meet the business and team’s CI/CD requirements.</li>
+                  <li>Migrated services from Java 8 to Java 9 and Java 11.</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li>
+            <p class="when">Aug 2015 – Jul 2016</p>
+            <div>
+              <h3>Software Developer, Intern</h3>
+              <p class="org">Brain Mentors Pvt. Ltd.</p>
+              <details>
+                <summary>What I did<span class="visually-hidden"> at Brain Mentors Pvt. Ltd., Aug 2015 – Jul 2016</span></summary>
+                <ul>
+                  <li>Designed and developed a Learning Management Web application for an academic institute.</li>
+                  <li>Migrated the legacy system from paper exams to online exams, thus enhancing the productivity of the organization by 40%.</li>
+                  <li>Worked in a team of 15 employees following Agile scrum methodology, to serve more than 10,000 users concurrently.</li>
+                  <li>Reduced the server load by 90% by utilizing HTML5 local storage and browser capabilities.</li>
+                  <li>Built on MVC architecture and features like user authentication using OAuth2.0, web-services in REST, and NPM tools to make code highly efficient and perform testing.</li>
+                  <li>Ensured cross-browser compatibility using Bootstrap.</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li>
+            <p class="when">Education</p>
+            <div>
+              <h3>MBA, Information Technology</h3><p class="org">Ottawa University</p>
+              <h3>MS, Computer Science</h3><p class="org">State University of New York</p>
+              <h3>BTech, Computer Science</h3><p class="org">Indraprastha University</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Works with</p>
+            <div><p class="tools">Java, Spring, Kafka, PostgreSQL, AWS and Docker. TypeScript, React, Angular and Vue.js. Cloudflare Workers for my own apps.</p></div>
+          </li>
+        </ul>
         </div>
-    </section>
-    <hr class="m-0"/>
-    <section class="resume-section" id="skills" tabindex="-1">
-        <div class="resume-section-content">
-            <h2 class="mb-5">Skills</h2>
-            <div class="subheading mb-3">Programming Languages & Tools</div>
-            <ul class="list-inline dev-icons" role="list">
-                <li class="list-inline-item"><i class="devicon-java-plain-wordmark" role="img" aria-label="Java" title="Java"></i></li>
-                <li class="list-inline-item"><i class="devicon-spring-plain-wordmark" role="img" aria-label="Spring" title="Spring"></i></li>
-                <li class="list-inline-item"><i class="devicon-angularjs-plain-wordmark" role="img" aria-label="Angular" title="Angular"></i></li>
-                <li class="list-inline-item"><i class="devicon-vuejs-plain-wordmark" role="img" aria-label="VueJs" title="VueJs"></i></li>
-                <li class="list-inline-item"><i class="devicon-javascript-plain" role="img" aria-label="Javascript" title="Javascript"></i></li>
-                <li class="list-inline-item"><i class="devicon-react-original-wordmark" role="img" aria-label="React" title="React"></i></li>
-                <li class="list-inline-item"><i class="devicon-postgresql-plain-wordmark" role="img" aria-label="PostgreSql" title="PostgreSql"></i></li>
-                <li class="list-inline-item"><i class="devicon-github-original-wordmark" role="img" aria-label="Github" title="Github"></i></li>
-                <li class="list-inline-item"><i class="devicon-docker-plain-wordmark" role="img" aria-label="Docker" title="Docker"></i></li>
-                <li class="list-inline-item"><i class="devicon-apachekafka-original-wordmark" role="img" aria-label="Apache Kafka" title="Apache Kafka"></i>
-                </li>
-                <li class="list-inline-item"><i class="devicon-amazonwebservices-plain-wordmark" role="img" aria-label="AWS" title="AWS"></i></li>
-                <li class="list-inline-item"><i class="devicon-npm-original-wordmark" role="img" aria-label="NPM" title="NPM"></i></li>
-                <li class="list-inline-item"><i class="devicon-intellij-plain-wordmark" role="img" aria-label="intelliJ" title="intelliJ"></i></li>
-                <li class="list-inline-item"><i class="devicon-jira-plain-wordmark" role="img" aria-label="Jira" title="Jira"></i></li>
+      </section>
 
-            </ul>
-            <div class="subheading mb-3">Workflow</div>
-            <ul class="fa-ul mb-0" role="list">
-                <li>
-                    <span class="fa-li"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#check"/></svg></span>Mobile-First, Responsive Design
-                </li>
-                <li>
-                    <span class="fa-li"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#check"/></svg></span>Cross Browser Testing & Debugging
-                </li>
-                <li>
-                    <span class="fa-li"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#check"/></svg></span>Cross Functional Teams
-                </li>
-                <li>
-                    <span class="fa-li"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#check"/></svg></span>Agile Development & Scrum
-                </li>
-            </ul>
+      <section class="section" id="apps" aria-labelledby="apps-h">
+        <h2 id="apps-h">Apps I make for home</h2>
+        <ul class="section-body apps">
+          <li class="card lead">
+            <div class="stage"><img src="assets/img/apps/carport.webp" width="936" height="510" alt="A white electric car, as it looks in CarPort" loading="lazy"></div>
+            <div class="txt"><h3>CarPort</h3><p>A simple remote for our electric car, on my iPhone.</p></div>
+          </li>
+          <li class="card">
+            <img class="shot" src="assets/img/apps/openbite.webp" width="960" height="768" alt="OpenBite showing 1,770 of 2,100 calories for the day" loading="lazy">
+            <div class="txt"><h3>OpenBite</h3><p>Tell it what you ate and the day adds up.</p><p class="status">In progress</p></div>
+          </li>
+          <li class="card">
+            <img class="shot" src="assets/img/apps/family-closet.webp" width="900" height="720" alt="Family Closet showing three outfits that match" loading="lazy">
+            <div class="txt"><h3>Family Closet</h3><p>Picks outfits from clothes you already own.</p><p class="status">In progress</p></div>
+          </li>
+          <li class="card">
+            <div class="text"><p>Your washer went offline because the ad blocker started blocking an address it needs.</p></div>
+            <div class="txt"><h3>House Detective</h3><p>One text that says why something at home stopped working.</p><p class="status">Tested on made-up homes so far</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="try" aria-labelledby="try-h">
+        <h2 id="try-h">Try my job</h2>
+        <div class="section-body">
+          <p class="big">An AI wrote three changes. Would you ship them?</p>
+          <div class="card game" id="game"><noscript><p>This short game needs JavaScript.</p></noscript></div>
         </div>
-    </section>
-    <hr class="m-0"/>
-    <section class="resume-section" id="interests" tabindex="-1">
-        <div class="resume-section-content">
-            <h2 class="mb-5">Interests</h2>
-            <p>When I'm not managing engineering teams or deploying microservices, I'm usually tinkering with local AI
-                models and exploring voice AI applications. I recently built a home lab with Proxmox and have been diving
-                deep into self-hosted infrastructure.</p>
-            <p class="mb-0">I'm a new dad to an 8-month-old, so most of my free time is spent planning family trips, hitting
-                the beach, and hunting for good coffee around Southern California. I also stay active at the gym and am
-                always researching the next investment or business idea.</p>
+      </section>
+
+      <section class="section" id="life" aria-labelledby="life-h">
+        <h2 id="life-h">Life</h2>
+        <div class="section-body">
+          <p class="big">Family trips, the beach, the gym, and a long search for good coffee around Southern California.</p>
+          <p>There&rsquo;s also a small server at home. It keeps our photos and movies, and blocks ads for the whole house.</p>
         </div>
-    </section>
-    <hr class="m-0"/>
-</main>
-<script src="assets/js/scripts.js"></script>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Tushit Jain &middot; Los Angeles</span>
+      <ul>
+        <li><a href="mailto:tushitjain@gmail.com">tushitjain@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/jaintushit/" rel="me">LinkedIn</a></li>
+        <li><a href="https://github.com/tushitj" rel="me">GitHub</a></li>
+      </ul>
+    </footer>
+  </div>
+  <script>
+    // Two states: follow the system, or the opposite of it (see the inline script in <head>).
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const systemDark = matchMedia("(prefers-color-scheme: dark)");
+    const toggle = document.querySelector(".theme-toggle");
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const system = systemDark.matches ? "dark" : "light";
+      const shown = meta.content === "light dark" ? system : meta.content;
+      const target = shown === "dark" ? "light" : "dark";
+      try {
+        if (target === system) localStorage.removeItem("color-scheme");
+        else localStorage.setItem("color-scheme", target);
+      } catch {}
+      meta.content = target === system ? "light dark" : target;
+    });
+    addEventListener("storage", (event) => {
+      if (event.key !== null && event.key !== "color-scheme") return; // null: storage was cleared
+      meta.content = event.newValue === "light" || event.newValue === "dark" ? event.newValue : "light dark";
+    });
+  </script>
+  <script src="js/home.js" defer></script>
 </body>
-
 </html>
