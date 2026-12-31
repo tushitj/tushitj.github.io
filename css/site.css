@@ -348,28 +348,19 @@ h1 {
   list-style: none;
 }
 
-/* The picture box: a line drawing in the site's colors, or a photo cropped to fit. */
+/* The picture box. Pictures are 4:3; the tint shows behind a cut-out. */
 .highlights .art {
-  block-size: clamp(9.5rem, 6rem + 14vw, 11rem);
+  max-inline-size: 28rem;
   margin-block-end: 0.85rem;
   border-radius: 0.75rem;
   overflow: hidden;
   background: var(--tint);
-  color: light-dark(#1e4fd8, #9db8ff); /* 5.5:1 · 7.9:1 on --tint */
 }
 
-.art > * {
+.art img {
   display: block;
   inline-size: 100%;
-  block-size: 100%;
-}
-
-.art > img {
-  object-fit: cover;
-}
-
-.art .solid {
-  fill: var(--tint);
+  block-size: auto;
 }
 
 @media (min-width: 44em) {
