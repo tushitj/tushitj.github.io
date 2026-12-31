@@ -87,6 +87,10 @@
   const codeLine = (line) => {
     const kind = { "-": "removed", "+": "added" }[line[0]] ?? "";
     const item = el("li", { className: kind });
+    // The sign is for the eye; screen readers get the word instead.
+    const sign = el("span", { className: "sign" }, { removed: "−", added: "+" }[kind] ?? "");
+    sign.setAttribute("aria-hidden", "true");
+    item.append(sign);
     if (kind) item.append(el("span", { className: "visually-hidden" }, `${kind}: `));
     item.append(line.slice(2));
     return item;

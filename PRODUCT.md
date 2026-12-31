@@ -32,7 +32,7 @@ A manager who still builds. Team leadership results (team grown from 2 to 8, sig
 ## Capabilities and Constraints
 
 - Sections: How I work, Career, Apps, Try my job (a three-question code review game in `js/home.js`), Life. The page is about the person first; apps come after.
-- Apps shows four at most. Each is a card without a link, because the repos and demos are private; to add one, copy a card. A card's picture comes from the app itself with made-up data (5:4 WebP in `assets/img/apps/`), and a card without one goes last.
+- Apps shows four at most. Each is a card without a link, because the repos and demos are private; to add one, copy a card. Each card's last line says the year and what the app has been tested on. A card's picture comes from the app itself with made-up data (5:4 WebP in `assets/img/apps/`), and a card without one goes last.
 - The home server gets one line in Life: no hostnames, IPs, or anything from the private `home-server` repo.
 - Undecided: whether to add a downloadable resume PDF, and whether projects get their own pages or demos.
 
